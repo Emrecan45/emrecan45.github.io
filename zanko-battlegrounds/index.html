@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <title>Zankō battlegrounds</title>
 <meta name="claude:search" content="Jeu de combat 3D style Roblox battlegrounds dans le navigateur, à la manière d'un anime de combat : neuf combattants en blocs (feu, foudre, glace, gravité, vent, roche, eau, lumière, ombre), combos au clic, trois pouvoirs et un ultime chacun, quatre arènes dont une prairie. Effets dessinés en aplats, impact frames, ralentis avec zoom, rendu façon vieille télé et bruitages enregistrés.">
 
@@ -119,6 +121,8 @@ body.home #menu{display:none!important}
 #hart.in #hpl{animation:hplIn .5s cubic-bezier(.16,1,.3,1) .45s forwards,hIdleL 5s ease-in-out 1.4s infinite alternate}
 #hart.in #hpr{animation:hprIn .5s cubic-bezier(.16,1,.3,1) .6s forwards,hIdleR 5s ease-in-out 1.6s infinite alternate}
 #hart.in{animation:hShake .32s steps(2,end) 1.02s}
+#hart.in img,#hbox{will-change:transform,opacity}
+#home.warm #hart.in #hpl,#home.warm #hart.in #hpr{animation-play-state:running,paused}
 #hart:not(.in)~#hbox{opacity:0}
 #hart.in~#hbox{animation:hboxIn .45s cubic-bezier(.2,1.4,.4,1) 1.05s both}
 @keyframes hbgIn{from{opacity:0;scale:1.1}to{opacity:1;scale:1.02}}
@@ -302,6 +306,6 @@ addEventListener('unhandledrejection',function(e){show(msg(e.reason&&e.reason.me
 setTimeout(function(){show('Le chargement est anormalement long…<br>Recharge la page. Si ça bloque encore, envoie-moi une capture.')},20000);
 })();
 </script>
-<script type="module" src="game.js?v=p18"></script>
+<script type="module" src="game.js?v=p27"></script>
 </body>
 </html>
