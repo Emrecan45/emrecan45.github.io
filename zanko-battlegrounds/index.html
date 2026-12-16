@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zankō Battlegrounds</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307050c' stroke='%23ff2a3d' stroke-width='3'/%3E%3Cpolygon points='20,17 51,17 49,25 30,42 48,42 46,50 15,50 17,42 36,25 18,25' fill='%23ff2a3d'/%3E%3Cpolygon points='17,14 48,14 46,22 27,39 45,39 43,47 12,47 14,39 33,22 15,22' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>Zankō battlegrounds</title>
 <meta name="claude:search" content="Jeu de combat 3D style Roblox battlegrounds dans le navigateur, à la manière d'un anime de combat : neuf combattants en blocs (feu, foudre, glace, gravité, vent, roche, eau, lumière, ombre), combos au clic, trois pouvoirs et un ultime chacun, quatre arènes dont une prairie. Effets dessinés en aplats, impact frames, ralentis avec zoom, rendu façon vieille télé et bruitages enregistrés.">
 
 <style>
@@ -51,8 +50,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 .role{display:inline-block;margin:0;padding:4px 14px 5px;background:#000;color:var(--acc2);font:900 15px/1.1 'Zen Kaku Gothic New',sans-serif;transform:skewX(-14deg);box-shadow:4px 4px 0 var(--acc)}
 .role span{display:inline-block;transform:skewX(14deg)}
 #role2{color:var(--cpu2);box-shadow:-4px 4px 0 var(--cpu)}
-.nm{margin:6px 0 0 -3px;font:clamp(40px,min(6.2vw,9vh),96px)/.88 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:5px 5px 0 var(--acc),10px 10px 0 #000;white-space:nowrap}
-#name2{margin:6px -3px 0 0;text-shadow:-5px 5px 0 var(--cpu),-10px 10px 0 #000}
+.nm{margin:6px 0 0 -3px;font:clamp(40px,min(6.2vw,9vh),96px)/.88 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:0.055em 0.000em 0 #000,0.053em 0.014em 0 #000,0.048em 0.027em 0 #000,0.039em 0.039em 0 #000,0.028em 0.048em 0 #000,0.014em 0.053em 0 #000,0.000em 0.055em 0 #000,-0.014em 0.053em 0 #000,-0.027em 0.048em 0 #000,-0.039em 0.039em 0 #000,-0.048em 0.027em 0 #000,-0.053em 0.014em 0 #000,-0.055em 0.000em 0 #000,-0.053em -0.014em 0 #000,-0.048em -0.027em 0 #000,-0.039em -0.039em 0 #000,-0.028em -0.048em 0 #000,-0.014em -0.053em 0 #000,-0.000em -0.055em 0 #000,0.014em -0.053em 0 #000,0.028em -0.048em 0 #000,0.039em -0.039em 0 #000,0.048em -0.028em 0 #000,0.053em -0.014em 0 #000,.075em .075em 0 var(--acc),.13em .13em 0 #000;white-space:nowrap}
+#name2{margin:6px -3px 0 0;text-shadow:0.055em 0.000em 0 #000,0.053em 0.014em 0 #000,0.048em 0.027em 0 #000,0.039em 0.039em 0 #000,0.028em 0.048em 0 #000,0.014em 0.053em 0 #000,0.000em 0.055em 0 #000,-0.014em 0.053em 0 #000,-0.027em 0.048em 0 #000,-0.039em 0.039em 0 #000,-0.048em 0.027em 0 #000,-0.053em 0.014em 0 #000,-0.055em 0.000em 0 #000,-0.053em -0.014em 0 #000,-0.048em -0.027em 0 #000,-0.039em -0.039em 0 #000,-0.028em -0.048em 0 #000,-0.014em -0.053em 0 #000,-0.000em -0.055em 0 #000,0.014em -0.053em 0 #000,0.028em -0.048em 0 #000,0.039em -0.039em 0 #000,0.048em -0.028em 0 #000,0.053em -0.014em 0 #000,-.075em .075em 0 var(--cpu),-.13em .13em 0 #000}
 .nm.slam{animation:slam .38s cubic-bezier(.2,1.4,.3,1)}
 #name2.slam{animation-name:slam2}
 @keyframes slam{0%{transform:translateX(-60px) skewX(-18deg);opacity:0}100%{transform:none;opacity:1}}
@@ -91,7 +90,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 #mapName i{display:block;font:900 12px/1.2 'Zen Kaku Gothic New',sans-serif;font-style:normal;letter-spacing:.35em;color:#5a4d6c;transform:skewX(12deg)}
 .ar{display:block;margin:auto;width:13px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ar.l{clip-path:polygon(100% 0,0 50%,100% 100%)}
 /* VS */
-#vs{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-12deg);font:normal clamp(56px,7vw,104px)/.8 'Dela Gothic One',sans-serif;color:#fff;text-shadow:5px 5px 0 var(--ui),10px 10px 0 #000;pointer-events:none!important}
+#vs{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-12deg);font:normal clamp(56px,7vw,104px)/.8 'Dela Gothic One',sans-serif;color:#fff;text-shadow:0.055em 0.000em 0 #000,0.053em 0.014em 0 #000,0.048em 0.027em 0 #000,0.039em 0.039em 0 #000,0.028em 0.048em 0 #000,0.014em 0.053em 0 #000,0.000em 0.055em 0 #000,-0.014em 0.053em 0 #000,-0.027em 0.048em 0 #000,-0.039em 0.039em 0 #000,-0.048em 0.027em 0 #000,-0.053em 0.014em 0 #000,-0.055em 0.000em 0 #000,-0.053em -0.014em 0 #000,-0.048em -0.027em 0 #000,-0.039em -0.039em 0 #000,-0.028em -0.048em 0 #000,-0.014em -0.053em 0 #000,-0.000em -0.055em 0 #000,0.014em -0.053em 0 #000,0.028em -0.048em 0 #000,0.039em -0.039em 0 #000,0.048em -0.028em 0 #000,0.053em -0.014em 0 #000,.07em .07em 0 var(--ui),.12em .12em 0 #000;pointer-events:none!important}
 /* jouer, en bas au centre */
 #acts{position:absolute;left:50%;bottom:clamp(18px,3.6vh,40px);transform:translateX(-50%);display:flex;align-items:stretch;gap:10px}
 #go{position:relative;border:0;background:var(--ui);color:#fff;font:normal clamp(26px,2.8vw,40px)/1 'Dela Gothic One',sans-serif;padding:16px 56px 18px 42px;min-width:clamp(200px,18vw,280px);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);transition:filter .15s}
@@ -133,7 +132,7 @@ body.home #menu{display:none!important}
 #hart::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 50% 50%,rgba(5,3,9,.55),rgba(5,3,9,0) 100%)}
 #hkanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:min(62vh,42vw)/1 'Dela Gothic One',sans-serif;color:transparent;-webkit-text-stroke:2px var(--ui);opacity:.2;pointer-events:none;user-select:none}
 #hbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(22px,4vh,40px);width:min(640px,90vw)}
-#logo h1{margin:0;font:clamp(72px,11vw,168px)/.86 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.02em;-webkit-text-stroke:clamp(10px,1.4vw,18px) #000;paint-order:stroke fill;text-shadow:8px 8px 0 var(--ui),15px 15px 0 #000}
+#logo h1{margin:0;font:clamp(72px,11vw,168px)/.86 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0.050em 0.000em 0 #000,0.048em 0.013em 0 #000,0.043em 0.025em 0 #000,0.035em 0.035em 0 #000,0.025em 0.043em 0 #000,0.013em 0.048em 0 #000,0.000em 0.050em 0 #000,-0.013em 0.048em 0 #000,-0.025em 0.043em 0 #000,-0.035em 0.035em 0 #000,-0.043em 0.025em 0 #000,-0.048em 0.013em 0 #000,-0.050em 0.000em 0 #000,-0.048em -0.013em 0 #000,-0.043em -0.025em 0 #000,-0.035em -0.035em 0 #000,-0.025em -0.043em 0 #000,-0.013em -0.048em 0 #000,-0.000em -0.050em 0 #000,0.013em -0.048em 0 #000,0.025em -0.043em 0 #000,0.035em -0.035em 0 #000,0.043em -0.025em 0 #000,0.048em -0.013em 0 #000,.06em .06em 0 var(--ui),.1em .1em 0 #000}
 .hsub{display:inline-block;margin-top:18px;padding:4px 16px 5px;background:#000;color:#fff;font:900 16px 'Zen Kaku Gothic New',sans-serif;letter-spacing:.18em;transform:skewX(-14deg);box-shadow:4px 4px 0 var(--ui)}
 #hload{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(420px,80vw)}#hbarw{width:100%}
 #hbarw{height:14px;background:#221830;transform:skewX(-20deg);overflow:hidden}
@@ -192,7 +191,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;border:0;border-radiu
 .seg{display:flex;transform:skewX(-14deg)}
 .seg button{border:0;background:#000;color:#9d90b2;padding:6px 16px;min-height:36px;font:900 15px 'Zen Kaku Gothic New',sans-serif}
 .seg button.on{background:#fff;color:#000}
-#keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+#keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 28px}@media (max-width:860px){#keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
 .kb span{font-weight:700;font-size:14px;color:#e7dcf5}
 .kb button{border:0;min-width:76px;min-height:32px;padding:0 10px;background:#e9e2f3;color:#0b0812;font:normal 14px 'Dela Gothic One',sans-serif;box-shadow:0 3px 0 #6d5f80;border-radius:6px;transition:transform .08s}
@@ -204,9 +203,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;border:0;border-radiu
 #setfoot #setok{background:var(--ui);color:#fff;font:normal 20px 'Dela Gothic One',sans-serif;padding:12px 40px}
 /* contours : les boutons gardent leur forme en biais (clip-path), donc le contour noir est posé par le conteneur */
 #hnav,#acts,#popbtns,#setfoot{filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000)}
-#hplay,#go,#popbtns button.pri,#setfoot #setok{-webkit-text-stroke:6px #000;paint-order:stroke fill}
-#setp h3,#maplbl{-webkit-text-stroke:4px #000;paint-order:stroke fill;box-shadow:0 0 0 3px #000}
-.nm,#vs{-webkit-text-stroke:clamp(6px,.75vw,11px) #000;paint-order:stroke fill}
+#hplay,#go,#popbtns button.pri,#setfoot #setok{text-shadow:0.070em 0.000em 0 #000,0.065em 0.027em 0 #000,0.049em 0.049em 0 #000,0.027em 0.065em 0 #000,0.000em 0.070em 0 #000,-0.027em 0.065em 0 #000,-0.049em 0.049em 0 #000,-0.065em 0.027em 0 #000,-0.070em 0.000em 0 #000,-0.065em -0.027em 0 #000,-0.049em -0.049em 0 #000,-0.027em -0.065em 0 #000,-0.000em -0.070em 0 #000,0.027em -0.065em 0 #000,0.049em -0.049em 0 #000,0.065em -0.027em 0 #000}
+#setp h3,#maplbl{text-shadow:0.090em 0.000em 0 #000,0.083em 0.034em 0 #000,0.064em 0.064em 0 #000,0.034em 0.083em 0 #000,0.000em 0.090em 0 #000,-0.034em 0.083em 0 #000,-0.064em 0.064em 0 #000,-0.083em 0.034em 0 #000,-0.090em 0.000em 0 #000,-0.083em -0.034em 0 #000,-0.064em -0.064em 0 #000,-0.034em -0.083em 0 #000,-0.000em -0.090em 0 #000,0.034em -0.083em 0 #000,0.064em -0.064em 0 #000,0.083em -0.034em 0 #000;box-shadow:0 0 0 3px #000}
 #lock{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) skewX(-12deg);padding:8px 18px;background:#000;font-weight:900;font-size:14px;pointer-events:none}
 @media (max-width:1100px){.side{top:clamp(96px,14vh,120px);width:calc(50vw - 40px)}#vs{display:none}#split{display:none}.kj{display:none}}
 @media (max-width:760px){.moves{display:none}.grid{grid-template-columns:repeat(3,48px)}#mapName{min-width:160px}.nm{font-size:36px}}
@@ -276,18 +274,20 @@ body.vsnet #opp .tile.on::before{content:'P2'}
   <div class="scols"><div>
   <h3 data-i18n>Langue</h3>
   <div class="langs seg"></div>
+  <h3 data-i18n>Image et contrôle</h3>
+  <div class="row"><label for="vSens" data-i18n>Sensibilité souris</label><input id="vSens" type="range" min="20" max="250"><output for="vSens"></output></div>
+  <div class="row"><label data-i18n>Axe vertical</label><div class="seg" id="invSeg"><button data-v="0" data-i18n>Normal</button><button data-v="1" data-i18n>Inversé</button></div><span></span></div>
+  </div><div>
   <h3 data-i18n>Son</h3>
   <div class="row"><label for="vMaster" data-i18n>Volume général</label><input id="vMaster" type="range" min="0" max="100"><output for="vMaster"></output></div>
   <div class="row"><label for="vSfx" data-i18n>Bruitages</label><input id="vSfx" type="range" min="0" max="100"><output for="vSfx"></output></div>
   <div class="row"><label for="vMusic" data-i18n>Musique</label><input id="vMusic" type="range" min="0" max="100"><output for="vMusic"></output></div>
   <div class="row"><label data-i18n>Voix (annonceur, cris)</label><div class="seg" id="voiceSeg"><button data-v="1" data-i18n>Oui</button><button data-v="0" data-i18n>Non</button></div><span></span></div>
-  <h3 data-i18n>Image et contrôle</h3>
-  <div class="row"><label for="vSens" data-i18n>Sensibilité souris</label><input id="vSens" type="range" min="20" max="250"><output for="vSens"></output></div>
-  <div class="row"><label data-i18n>Axe vertical</label><div class="seg" id="invSeg"><button data-v="0" data-i18n>Normal</button><button data-v="1" data-i18n>Inversé</button></div><span></span></div>
-  </div><div>
+  </div></div>
+  <div class="kwrap">
   <h3 data-i18n>Touches</h3>
   <div id="keys"></div>
-  </div></div>
+  </div>
   <p id="credits" data-i18n>Musique : Tanner Helland (CC BY 4.0). Bruitages : enregistrements CC0 de Kenney, rubberduck, Ben Burnes et Warfork. Voix des ultimes : ElevenLabs.</p>
   <div id="setfoot"><button id="setreset" data-i18n>Touches par défaut</button><button id="setok" data-i18n>Retour</button></div>
  </div>
@@ -302,6 +302,6 @@ addEventListener('unhandledrejection',function(e){show(msg(e.reason&&e.reason.me
 setTimeout(function(){show('Le chargement est anormalement long…<br>Recharge la page. Si ça bloque encore, envoie-moi une capture.')},20000);
 })();
 </script>
-<script type="module" src="game.js?v=p16"></script>
+<script type="module" src="game.js?v=p18"></script>
 </body>
 </html>
