@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zankō battlegrounds</title>
+<meta name="claude:search" content="Jeu de combat 3D style Roblox battlegrounds dans le navigateur, à la manière d'un anime de combat : neuf combattants en blocs (feu, foudre, glace, gravité, vent, roche, eau, lumière, ombre), combos au clic, trois pouvoirs et un ultime chacun, quatre arènes dont une prairie. Effets dessinés en aplats, impact frames, ralentis avec zoom, rendu façon vieille télé et bruitages enregistrés.">
+
+<style>
+@font-face{font-family:'Dela Gothic One';font-weight:400;font-display:block;src:url(font/dela-gothic-one-400.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(font/zen-kaku-gothic-new-500.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(font/zen-kaku-gothic-new-700.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:900;font-display:swap;src:url(font/zen-kaku-gothic-new-900.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#07050c;--ink:#f3eefc;--dim:#b8aecb;--acc:#ff6a1a;--acc2:#ffd27a;--panel:rgba(10,6,16,.86)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Kaku Gothic New',system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0;overflow:hidden;background:#07050c}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:28px 'Dela Gothic One',sans-serif;color:#f3eefc;background:#07050c}
+.off{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* écran de sélection : style versus (blocs plats, biseaux, ombres dures) */
+:root{--k:#000;--cpu:#e0182d;--cpu2:#ffb3bd;--ui:#ff2a3d;--ui2:#f2eefa}
+#menu{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#menu>*{pointer-events:auto}
+#shade{position:absolute;inset:0;pointer-events:none!important;background:
+ linear-gradient(180deg,rgba(5,3,9,.7),rgba(5,3,9,0) 20%,rgba(5,3,9,0) 58%,rgba(4,2,8,.94)),
+ linear-gradient(90deg,rgba(5,3,9,.78),rgba(5,3,9,0) 26%,rgba(5,3,9,0) 74%,rgba(5,3,9,.78))}
+.rays{position:absolute;top:0;bottom:0;width:30vw;pointer-events:none!important;opacity:.5;
+ background:radial-gradient(circle,rgba(255,255,255,.09) 1.3px,transparent 1.6px) 0 0/9px 9px;
+ -webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}
+#raysL{left:0}#raysR{right:0;-webkit-mask:linear-gradient(270deg,#000,transparent);mask:linear-gradient(270deg,#000,transparent)}
+#split{position:absolute;left:50%;top:0;bottom:0;width:30px;pointer-events:none!important;transform:translateX(-50%) skewX(-10deg);
+ background:linear-gradient(90deg,var(--ui) 0 38%,transparent 38% 62%,var(--ui2) 62%);opacity:.9;
+ -webkit-mask:linear-gradient(180deg,transparent 15%,#000 30%,#000 70%,transparent 85%);mask:linear-gradient(180deg,transparent 15%,#000 30%,#000 70%,transparent 85%)}
+.kj{position:absolute;top:2vh;font:min(56vh,36vw)/1 'Dela Gothic One',sans-serif;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.18;pointer-events:none!important;user-select:none}
+#kanji{left:-3vw;--c:var(--acc)}#kanji2{right:-3vw;--c:var(--cpu)}
+/* colonnes joueur / CPU */
+.side{position:absolute;top:clamp(18px,4vh,44px);bottom:clamp(16px,3vh,34px);width:min(400px,calc(50vw - 200px));display:flex;flex-direction:column;gap:18px;pointer-events:none!important}
+.side>*{pointer-events:auto}
+#p1side{left:clamp(16px,2.6vw,46px);align-items:flex-start}
+#p2side{right:clamp(16px,2.6vw,46px);align-items:flex-end;text-align:right}
+.who{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+#p2side .who{justify-content:flex-end}
+.tag{display:inline-block;padding:2px 9px 3px;font:normal 15px/1.1 'Dela Gothic One',sans-serif;background:#fff;color:#000;transform:skewX(-12deg)}
+.tag.cpu{background:#000;color:#fff;box-shadow:4px 4px 0 var(--ui2)}
+.role{display:inline-block;margin:0;padding:4px 14px 5px;background:#000;color:var(--acc2);font:900 15px/1.1 'Zen Kaku Gothic New',sans-serif;transform:skewX(-14deg);box-shadow:4px 4px 0 var(--acc)}
+.role span{display:inline-block;transform:skewX(14deg)}
+#role2{color:var(--cpu2);box-shadow:-4px 4px 0 var(--cpu)}
+.nm{margin:6px 0 0 -3px;font:clamp(40px,min(6.2vw,9vh),96px)/.88 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:5px 5px 0 var(--acc),10px 10px 0 #000;white-space:nowrap}
+#name2{margin:6px -3px 0 0;text-shadow:-5px 5px 0 var(--cpu),-10px 10px 0 #000}
+.nm.slam{animation:slam .38s cubic-bezier(.2,1.4,.3,1)}
+#name2.slam{animation-name:slam2}
+@keyframes slam{0%{transform:translateX(-60px) skewX(-18deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes slam2{0%{transform:translateX(60px) skewX(18deg);opacity:0}100%{transform:none;opacity:1}}
+/* pouvoirs : losanges */
+.moves{display:flex;gap:14px;margin:8px 0 0 10px}
+#moves2{justify-content:flex-end;margin:8px 10px 0 0}
+.mv{display:flex;flex-direction:column;align-items:center;gap:13px;width:70px}
+.mv b{width:46px;height:46px;display:grid;place-items:center;transform:rotate(45deg);background:#000;box-shadow:inset 0 0 0 3px var(--c,var(--acc)),4px 4px 0 rgba(0,0,0,.7)}
+.mv b i{transform:rotate(-45deg);font:normal 21px/1 'Dela Gothic One',sans-serif;font-style:normal;color:#fff}
+.mv span{font:900 12px/1.2 'Zen Kaku Gothic New',sans-serif;text-align:center;color:#e7dcf5;text-shadow:0 2px 0 #000,0 0 6px #000}
+.mv.u b{background:var(--c,var(--acc));box-shadow:inset 0 0 0 3px #fff,4px 4px 0 #000;width:52px;height:52px}
+.mv.u b i{color:#000}
+.mv.u span{color:var(--c2,var(--acc2))}
+#moves2 .mv{--c:var(--cpu);--c2:var(--cpu2)}
+/* grilles de persos */
+.grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,clamp(54px,5.2vw,80px));gap:6px 4px}
+.tile{position:relative;aspect-ratio:1/1.16;padding:0;border:0;background:#120b19;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);transition:background .15s,transform .15s}
+.tile canvas{position:absolute;left:50%;top:44%;width:120%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+.tile em{position:absolute;left:0;right:0;bottom:0;padding:2px 0 3px;font:normal 10.5px/1.15 'Dela Gothic One',sans-serif;font-style:normal;text-align:center;color:#fff;background:#000}
+.tile:hover{background:#2a1d38}
+.tile.on{background:var(--ui)}
+.tile.on em{background:var(--ui);color:#fff}
+.tile.on::before{content:'1P';position:absolute;z-index:2;top:4px;left:16%;padding:0 5px;font:normal 12px/1.35 'Dela Gothic One',sans-serif;color:#000;background:#fff}
+#opp .tile.on{background:var(--ui2)}
+#opp .tile.on em{background:var(--ui2);color:#000}
+#opp .tile.on::before{content:'CPU';left:auto;right:16%;background:#000;color:#fff}
+.tile:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
+/* arène, en haut au centre */
+#mapbox{position:absolute;left:50%;top:clamp(24px,4.5vh,48px);transform:translateX(-50%) skewX(-12deg);display:flex;align-items:stretch;box-shadow:6px 6px 0 #000}
+#maplbl{position:absolute;left:0;top:-20px;padding:1px 10px;background:var(--ui);color:#fff;font:900 12px/1.4 'Zen Kaku Gothic New',sans-serif;letter-spacing:.05em}
+#mapbox button{border:0;background:#000;color:#fff;width:46px;transition:background .15s}
+#mapbox button:hover{background:var(--ui);color:#fff}
+#mapName{background:#fff;color:#000;padding:5px 20px 6px;min-width:230px;text-align:center}
+#mapName b{display:block;font:normal 21px/1.15 'Dela Gothic One',sans-serif;transform:skewX(12deg)}
+#mapName i{display:block;font:900 12px/1.2 'Zen Kaku Gothic New',sans-serif;font-style:normal;letter-spacing:.35em;color:#5a4d6c;transform:skewX(12deg)}
+.ar{display:block;margin:auto;width:13px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ar.l{clip-path:polygon(100% 0,0 50%,100% 100%)}
+/* VS */
+#vs{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-12deg);font:normal clamp(56px,7vw,104px)/.8 'Dela Gothic One',sans-serif;color:#fff;text-shadow:5px 5px 0 #e0182d,10px 10px 0 #000;pointer-events:none!important}
+/* jouer, en bas au centre */
+#acts{position:absolute;left:50%;bottom:clamp(18px,3.6vh,40px);transform:translateX(-50%);display:flex;align-items:stretch;gap:10px}
+#go{position:relative;border:0;background:var(--ui);color:#fff;font:normal clamp(26px,2.8vw,40px)/1 'Dela Gothic One',sans-serif;padding:16px 56px 18px 42px;min-width:clamp(200px,18vw,280px);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);transition:filter .15s}
+#go::after{content:'';position:absolute;right:26px;top:50%;width:13px;height:19px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
+#go:hover{filter:brightness(1.15)}
+.small{min-width:74px;padding:0 22px;border:0;background:#000;color:#fff;font:900 15px/1.1 'Zen Kaku Gothic New',sans-serif;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);display:grid;place-items:center;transition:background .15s}
+.small:hover{background:#2a1d38}
+.small svg{width:28px;height:28px;fill:#fff;transition:transform .4s}
+#opt:hover svg{transform:rotate(90deg)}
+#go:focus-visible,.small:focus-visible,#mapbox button:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
+
+/* accueil */
+#home{position:absolute;inset:0;z-index:3;overflow:hidden;background:
+ radial-gradient(circle,rgba(255,255,255,.07) 1.3px,transparent 1.6px) 0 0/9px 9px,
+ radial-gradient(ellipse at 50% 50%,rgba(5,3,9,.9) 0 30%,rgba(5,3,9,.55) 70%,rgba(5,3,9,.35))}
+#home.warm{background:radial-gradient(circle,rgba(255,255,255,.07) 1.3px,transparent 1.6px) 0 0/9px 9px,linear-gradient(180deg,#0b0712,#050309)}
+body:not(.home) #home{display:none}
+body.home #menu{display:none!important}
+#hart{position:absolute;inset:0;overflow:hidden;background:#07050b}
+#hart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;opacity:0}
+#hart #hpl{left:-15%;object-position:0 50%}#hart #hpr{left:15%;object-position:100% 50%}
+@media (max-aspect-ratio:3/2){#hart #hpl{left:-20%}#hart #hpr{left:20%}}@media (max-aspect-ratio:6/5){#hart #hpl{left:-26%}#hart #hpr{left:26%}}
+#hart.in #hbg{animation:hbgIn 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+#hart.in #hpl{animation:hplIn .5s cubic-bezier(.16,1,.3,1) .45s forwards,hIdleL 5s ease-in-out 1.4s infinite alternate}
+#hart.in #hpr{animation:hprIn .5s cubic-bezier(.16,1,.3,1) .6s forwards,hIdleR 5s ease-in-out 1.6s infinite alternate}
+#hart.in{animation:hShake .32s steps(2,end) 1.02s}
+#hart:not(.in)~#hbox{opacity:0}
+#hart.in~#hbox{animation:hboxIn .45s cubic-bezier(.2,1.4,.4,1) 1.05s both}
+@keyframes hbgIn{from{opacity:0;scale:1.1}to{opacity:1;scale:1.02}}
+@keyframes hplIn{from{opacity:0;translate:-55% 0}70%{opacity:1}to{opacity:1;translate:0 0}}
+@keyframes hprIn{from{opacity:0;translate:55% 0}70%{opacity:1}to{opacity:1;translate:0 0}}
+@keyframes hIdleL{from{opacity:1;translate:0 0}to{opacity:1;translate:-.8% 0}}
+@keyframes hIdleR{from{opacity:1;translate:0 0}to{opacity:1;translate:.8% 0}}
+@keyframes hShake{0%{translate:6px -4px}50%{translate:-5px 3px}100%{translate:0 0}}
+@keyframes hboxIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.25)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){#hart.in img,#hart.in,#hart~#hbox{animation:none!important;opacity:1}}
+#hart::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 50% 50%,rgba(5,3,9,.55),rgba(5,3,9,0) 100%)}
+#hkanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:min(62vh,42vw)/1 'Dela Gothic One',sans-serif;color:transparent;-webkit-text-stroke:2px var(--ui);opacity:.2;pointer-events:none;user-select:none}
+#hbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(22px,4vh,40px);width:min(640px,90vw)}
+#logo h1{margin:0;font:clamp(72px,11vw,168px)/.86 'Dela Gothic One',sans-serif;color:#fff;letter-spacing:-.02em;-webkit-text-stroke:clamp(10px,1.4vw,18px) #000;paint-order:stroke fill;text-shadow:8px 8px 0 var(--ui),15px 15px 0 #000}
+.hsub{display:inline-block;margin-top:18px;padding:4px 16px 5px;background:#000;color:#fff;font:900 16px 'Zen Kaku Gothic New',sans-serif;letter-spacing:.18em;transform:skewX(-14deg);box-shadow:4px 4px 0 var(--ui)}
+#hload{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(420px,80vw)}#hbarw{width:100%}
+#hbarw{height:14px;background:#221830;transform:skewX(-20deg);overflow:hidden}
+#hbar{display:block;height:100%;width:0;background:var(--ui);transition:width .2s}
+#hload.pre #hbar{width:30%;animation:hpre 1.1s ease-in-out infinite alternate}
+@keyframes hpre{from{transform:translateX(-10%)}to{transform:translateX(250%)}}
+#load{display:none}
+#hpct{font:900 14px 'Zen Kaku Gothic New',sans-serif;color:#cfc4df}
+#hnav{display:flex;flex-direction:column;align-items:center;gap:14px}
+#hplay{border:0;background:var(--ui);color:#fff;font:normal clamp(30px,3.2vw,46px)/1 'Dela Gothic One',sans-serif;padding:18px 70px 20px 46px;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);position:relative}
+#hplay::after{content:'';position:absolute;right:32px;top:50%;width:14px;height:20px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
+#hset{border:0;background:#000;color:#fff;font:900 18px 'Zen Kaku Gothic New',sans-serif;padding:13px 40px 14px 30px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+#hplay:hover{filter:brightness(1.15)}#hset:hover{background:#2a1d38}
+#hplay:focus-visible,#hset:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
+.langs{display:flex;flex-wrap:wrap;gap:0}
+.langs.hl{transform:skewX(-14deg);margin-top:6px}
+.langs button{border:0;background:#000;color:#9d90b2;padding:8px 14px;min-height:38px;font:900 14px 'Zen Kaku Gothic New',sans-serif}
+.langs.hl button{transform:none}
+.langs button.on{background:#fff;color:#000}
+
+/* popups pause / fin */
+#pop{position:absolute;inset:0;z-index:4;background:rgba(3,2,6,.62);display:grid;place-items:center;padding:20px}
+#popp{position:relative;width:min(440px,100%);background:#0b0712;padding:0 34px 30px;box-shadow:12px 12px 0 #000;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#poph{margin:0 -34px 10px;padding:18px 34px 14px;font:40px/1 'Dela Gothic One',sans-serif;background:#000;color:#fff;text-shadow:4px 4px 0 var(--ui)}
+#popsub{margin:0;color:#cfc4df;font:700 14px 'Zen Kaku Gothic New',sans-serif}#popsub:empty{display:none}
+#popst{align-self:flex-start;margin:0;padding:4px 12px 5px;background:#e0182d;color:#fff;font:normal 15px 'Dela Gothic One',sans-serif;transform:skewX(-12deg)}#popst.ok{background:#2fe07a;color:#000}
+#popbtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#popbtns button{border:0;background:#000;color:#fff;font:900 17px 'Zen Kaku Gothic New',sans-serif;padding:13px 24px;min-height:50px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);text-align:left}
+#popbtns button:hover{background:#2a1d38}
+#popbtns button.pri{background:var(--ui);color:#fff;font:normal 24px 'Dela Gothic One',sans-serif}
+#popbtns button.pri.rdy{background:#2fe07a}
+#popbtns button:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
+
+/* infobulle des pouvoirs */
+#tip{position:fixed;z-index:6;width:min(300px,80vw);padding:12px 16px 13px;background:#0b0712;box-shadow:6px 6px 0 #000;pointer-events:none!important}
+#tip b{display:block;font:normal 17px/1.15 'Dela Gothic One',sans-serif;color:#fff}
+#tip p{margin:6px 0 8px;font:700 13px/1.4 'Zen Kaku Gothic New',sans-serif;color:#d9cfe8}
+#tip .tst{display:flex;gap:8px;flex-wrap:wrap}
+#tip .tst span{padding:2px 9px 3px;background:#000;color:var(--ui);font:900 12px 'Zen Kaku Gothic New',sans-serif;transform:skewX(-12deg)}
+.mv{cursor:help}.mv:focus-visible{outline:none}.mv:focus-visible b{box-shadow:inset 0 0 0 3px #fff}
+/* paramètres */
+#set{position:absolute;inset:0;z-index:5;background:rgba(3,2,6,.82);display:grid;place-items:center;padding:20px}
+#setp{position:relative;width:min(1120px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#0b0712;padding:0 clamp(18px,3vw,38px) 20px;box-shadow:12px 12px 0 #000}
+.scols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}@media (max-width:860px){.scols{grid-template-columns:1fr}}
+#setp h2{margin:0 calc(-1*clamp(18px,3vw,38px)) 4px;padding:16px clamp(18px,3vw,38px) 12px;font:38px/1 'Dela Gothic One',sans-serif;background:#000;color:#fff;text-shadow:4px 4px 0 var(--ui)}
+#setp h3{display:inline-block;margin:16px 0 6px;padding:2px 14px 3px;font:normal 17px 'Dela Gothic One',sans-serif;background:var(--ui);color:#fff;transform:skewX(-14deg)}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) 56px;align-items:center;gap:14px;padding:3px 0}
+.row label{font-weight:900}
+.row output{font:normal 18px 'Dela Gothic One',sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;background:linear-gradient(90deg,var(--ui) var(--p,50%),#221830 var(--p,50%));transform:skewX(-20deg)}
+input[type=range]::-moz-range-track{height:12px;background:#221830;transform:skewX(-20deg)}
+input[type=range]::-moz-range-progress{height:12px;background:var(--ui)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:28px;margin-top:-8px;background:#fff;box-shadow:3px 3px 0 #000;transform:skewX(-20deg)}
+input[type=range]::-moz-range-thumb{width:14px;height:28px;border:0;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
+.seg{display:flex;transform:skewX(-14deg)}
+.seg button{border:0;background:#000;color:#9d90b2;padding:6px 16px;min-height:36px;font:900 15px 'Zen Kaku Gothic New',sans-serif}
+.seg button.on{background:#fff;color:#000}
+#keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+.kb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.kb span{font-weight:700;font-size:14px;color:#e7dcf5}
+.kb button{border:0;min-width:76px;min-height:32px;padding:0 10px;background:#e9e2f3;color:#0b0812;font:normal 14px 'Dela Gothic One',sans-serif;box-shadow:0 3px 0 #6d5f80;border-radius:6px;transition:transform .08s}
+.kb button:active{transform:translateY(3px);box-shadow:0 2px 0 #6d5f80}
+.kb button.wait{background:var(--ui);color:#fff;box-shadow:0 5px 0 #000;font:900 14px 'Zen Kaku Gothic New',sans-serif;animation:blink .7s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+#setfoot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+#setfoot button{border:0;padding:12px 26px;min-height:46px;font:900 16px 'Zen Kaku Gothic New',sans-serif;background:#000;color:#cfc4df;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+#setfoot #setok{background:var(--ui);color:#fff;font:normal 20px 'Dela Gothic One',sans-serif;padding:12px 40px}
+/* contours : les boutons gardent leur forme en biais (clip-path), donc le contour noir est posé par le conteneur */
+#hnav,#acts,#popbtns,#setfoot{filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000)}
+#hplay,#go,#popbtns button.pri,#setfoot #setok{-webkit-text-stroke:6px #000;paint-order:stroke fill}
+#setp h3,#maplbl{-webkit-text-stroke:4px #000;paint-order:stroke fill;box-shadow:0 0 0 3px #000}
+#lock{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) skewX(-12deg);padding:8px 18px;background:#000;font-weight:900;font-size:14px;pointer-events:none}
+@media (max-width:1100px){.side{top:clamp(96px,14vh,120px);width:calc(50vw - 40px)}#vs{display:none}#split{display:none}.kj{display:none}}
+@media (max-width:760px){.moves{display:none}.grid{grid-template-columns:repeat(3,48px)}#mapName{min-width:160px}.nm{font-size:36px}}
+@media (max-height:620px){.moves{display:none}}
+@media (prefers-reduced-motion:reduce){#name.slam{animation:none}}
+#netbar{position:absolute;left:50%;top:calc(clamp(24px,4.5vh,48px) + 64px);transform:translateX(-50%);display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px)}
+#netbar .nb{display:flex;align-items:stretch;background:#000;transform:skewX(-12deg);box-shadow:4px 4px 0 var(--ui)}
+#netbar .nb>*{transform:skewX(12deg)}
+.nl{align-self:center;padding:0 4px 0 14px;font:900 12px 'Zen Kaku Gothic New',sans-serif;color:#cfc4df}
+#netmine{padding:4px 10px 5px 8px;font:normal 24px/1.2 'Dela Gothic One',sans-serif;letter-spacing:.12em;color:var(--ui)}
+#netcopy{border:0;background:transparent;width:40px;display:grid;place-items:center}#netcopy svg{width:18px;height:18px;fill:#fff}#netcopy:hover svg{fill:var(--ui)}
+#netin{width:118px;border:0;background:#fff;color:#000;font:normal 16px 'Dela Gothic One',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:0 12px}
+#netin::placeholder{color:#8a7f9a;letter-spacing:.04em;font-size:12px}
+#netjoin,#netleave{border:0;background:var(--ui);color:#fff;font:900 14px 'Zen Kaku Gothic New',sans-serif;padding:0 16px;min-height:40px}
+#netleave{color:#fff;background:#000;padding:0 18px}
+#netstate,#netmsg{align-self:center;flex-basis:100%;text-align:center;font:900 12px 'Zen Kaku Gothic New',sans-serif;color:#e7dcf5;text-shadow:0 1px 0 #000,0 0 6px #000}
+#netstate:empty{display:none}#netmsg{color:#ffd27a}
+body.online #opp{pointer-events:none}
+body.netwait #opp .tile.on{background:#120b19}body.netwait #opp .tile.on em{background:#000;color:#fff}body.netwait #opp .tile.on::before{display:none}
+#go.nrdy{background:#e0182d;color:#fff}#go.nrdy::after{background:#fff}
+.rdytag{position:absolute;transform:translate(-50%,-100%) skewX(-12deg);padding:5px 14px 6px;background:#e0182d;color:#fff;font:normal 20px/1 'Dela Gothic One',sans-serif;box-shadow:4px 4px 0 #000;pointer-events:none!important;white-space:nowrap}
+.rdytag.ok{background:#2fe07a;color:#000}
+body.vsnet #opp .tile.on::before{content:'P2'}
+@media (max-width:1100px){body.online .side{top:clamp(180px,24vh,200px)}}
+#go.rdy{background:#2fe07a}
+.tag.st:empty{display:none}.tag.st{background:#2a1c34;color:#fff}.tag.st.ok{background:#2fe07a;color:#000}
+#netp .small2{font-size:13px;color:#a99cbb}
+#credits{color:#a99cbb;font:700 12px/1.4 'Zen Kaku Gothic New',sans-serif;margin-top:12px}
+</style>
+
+</head>
+<body class="home">
+<div id="stage">
+<canvas id="gl"></canvas><canvas id="hud"></canvas>
+<div id="load">Chargement de l'arène…</div>
+<div id="menu" class="off">
+ <div id="raysL" class="rays"></div><div id="raysR" class="rays"></div><div id="shade"></div>
+ <div id="kanji" class="kj" aria-hidden="true">炎</div><div id="kanji2" class="kj" aria-hidden="true">雷</div>
+ <div id="split" aria-hidden="true"></div>
+ <section id="p1side" class="side" aria-label="Ton combattant">
+  <div class="plate"><div class="who"><span class="tag">1P</span><p id="role" class="role"><span>Poings de feu</span></p></div><h1 id="name" class="nm">KAEN</h1></div>
+  <div id="moves" class="moves"></div>
+  <div id="roster" class="grid" role="radiogroup" aria-label="Choisis ton combattant"></div>
+ </section>
+ <section id="p2side" class="side" aria-label="Adversaire">
+  <div class="plate"><div class="who"><span id="oppst" class="tag st"></span><p id="role2" class="role"><span></span></p><span class="tag cpu">CPU</span></div><h2 id="name2" class="nm">SHIDEN</h2></div>
+  <div id="moves2" class="moves"></div>
+  <div id="opp" class="grid" role="radiogroup" aria-label="Choisis l'adversaire"></div>
+ </section>
+ <div id="netbar" class="off" aria-live="polite"><div class="nb"><span class="nl" data-i18n>Ton code</span><b id="netmine">····</b><button id="netcopy" aria-label="Copier le code" data-i18n-aria><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 3h11v3H7v11H5z"/></svg></button></div><div id="netjoinbox" class="nb"><input id="netin" maxlength="4" autocomplete="off" spellcheck="false" placeholder="CODE AMI" data-i18n-ph aria-label="Code de ton pote" data-i18n-aria><button id="netjoin" data-i18n>Rejoindre</button></div><button id="netleave" class="nb off" data-i18n>Quitter</button><span id="netmsg" class="off"></span></div>
+ <div id="mapbox"><span id="maplbl" data-i18n>ARÈNE</span><button id="mapPrev" aria-label="Arène précédente" data-i18n-aria><i class="ar l"></i></button><div id="mapName" aria-live="polite"><b>Lune rouge</b><i>紅月</i></div><button id="mapNext" aria-label="Arène suivante" data-i18n-aria><i class="ar"></i></button></div>
+ <div id="vs" aria-hidden="true">VS</div>
+ <div id="acts"><button id="back" class="small" data-i18n>Retour</button><button id="go">JOUER</button><button id="online" class="small">En ligne</button><button id="opt" class="small off" aria-label="Paramètres" data-i18n-aria><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></div>
+</div>
+<div id="home" class="warm" aria-label="Zankō">
+ <div id="hart" aria-hidden="true"><img id="hbg" src="art/home_bg.webp" alt="" decoding="async"><img id="hpl" src="art/home_l.webp" alt="" decoding="async"><img id="hpr" src="art/home_r.webp" alt="" decoding="async"></div>
+ <div id="hbox">
+  <div id="logo"><h1>ZANKŌ</h1><span class="hsub">BATTLEGROUNDS</span></div>
+  <div id="hload" class="pre"><div id="hbarw"><i id="hbar"></i></div><span id="hpct"></span></div>
+  <nav id="hnav" class="off"><button id="hplay" data-i18n>JOUER</button><button id="hset" data-i18n>Paramètres</button></nav>
+ </div>
+</div>
+<div id="pop" class="off" role="dialog" aria-modal="true" aria-labelledby="poph"><div id="popp"><h2 id="poph"></h2><p id="popsub"></p><p id="popst" class="off"></p><div id="popbtns"></div></div></div>
+<div id="set" class="off" role="dialog" aria-modal="true" aria-labelledby="seth">
+ <div id="setp">
+  <h2 id="seth" data-i18n>Paramètres</h2>
+  <div class="scols"><div>
+  <h3 data-i18n>Langue</h3>
+  <div class="langs seg"></div>
+  <h3 data-i18n>Son</h3>
+  <div class="row"><label for="vMaster" data-i18n>Volume général</label><input id="vMaster" type="range" min="0" max="100"><output for="vMaster"></output></div>
+  <div class="row"><label for="vSfx" data-i18n>Bruitages</label><input id="vSfx" type="range" min="0" max="100"><output for="vSfx"></output></div>
+  <div class="row"><label for="vMusic" data-i18n>Musique</label><input id="vMusic" type="range" min="0" max="100"><output for="vMusic"></output></div>
+  <div class="row"><label data-i18n>Voix (annonceur, cris)</label><div class="seg" id="voiceSeg"><button data-v="1" data-i18n>Oui</button><button data-v="0" data-i18n>Non</button></div><span></span></div>
+  <h3 data-i18n>Image et contrôle</h3>
+  <div class="row"><label for="vSens" data-i18n>Sensibilité souris</label><input id="vSens" type="range" min="20" max="250"><output for="vSens"></output></div>
+  <div class="row"><label data-i18n>Axe vertical</label><div class="seg" id="invSeg"><button data-v="0" data-i18n>Normal</button><button data-v="1" data-i18n>Inversé</button></div><span></span></div>
+  </div><div>
+  <h3 data-i18n>Touches</h3>
+  <div id="keys"></div>
+  </div></div>
+  <p id="credits" data-i18n>Musique : Tanner Helland (CC BY 4.0). Bruitages : enregistrements CC0 de Kenney, rubberduck, Ben Burnes et Warfork. Voix des ultimes : ElevenLabs.</p>
+  <div id="setfoot"><button id="setreset" data-i18n>Touches par défaut</button><button id="setok" data-i18n>Retour</button></div>
+ </div>
+</div>
+<div id="lock" class="off" data-i18n>Clique pour reprendre la caméra à la souris</div>
+</div>
+<script>
+(function(){var L=document.getElementById('load');function show(m){if(window.__zkOK||!L||!L.isConnected)return;L.style.display='grid';L.style.zIndex=9;L.innerHTML='<div style="max-width:620px;padding:24px;text-align:center;font:600 17px/1.5 Zen Kaku Gothic New,system-ui,sans-serif">'+m+'</div>'}
+function msg(e){var t=String(e||'');if(/webgl/i.test(t))return 'Ton navigateur n\'arrive pas à démarrer la 3D (WebGL).<br>Ferme les autres onglets lourds, vérifie que l\'accélération matérielle est activée dans les réglages du navigateur, puis recharge la page.';return 'Le jeu n\'a pas pu démarrer : '+t.replace(/</g,'&lt;')+'<br><br>Recharge la page. Si ça recommence, envoie-moi une capture de ce message.'}
+addEventListener('error',function(e){show(msg(e.message||(e.error&&e.error.message)))});
+addEventListener('unhandledrejection',function(e){show(msg(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){show('Le chargement est anormalement long…<br>Recharge la page. Si ça bloque encore, envoie-moi une capture.')},20000);
+})();
+</script>
+<script type="module" src="game.js?v=p14"></script>
+</body>
+</html>

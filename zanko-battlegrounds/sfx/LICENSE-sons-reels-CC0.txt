@@ -1,0 +1,29 @@
+Bruitages enregistrés : domaine public (Creative Commons Zero, CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Tous les fichiers p_*, sw*, bl_*, fi_*, ex*, el_*, th*, ic_*, rk_*, wi_*, wa_*, st_*, v_*, an_*,
+blk*, gbreak, wallhit, dash*, jump*, land*, spin*, roar*, quake, tornado, gong1, bell1 sont des
+montages (découpe, hauteur, filtres, mixage) d'enregistrements réels publiés en CC0 :
+
+- Kenney (kenney.nl) : Impact Sounds, RPG Audio, Sci-fi Sounds, Voiceover Pack Fighter
+- rubberduck (opengameart.org/users/rubberduck) : 100 CC0 SFX, 100 CC0 SFX #2,
+  100 CC0 metal and wood SFX, 80 CC0 RPG SFX, 75 CC0 breaking/falling/hit SFX,
+  40 CC0 water/splash/slime SFX, 25 CC0 bang/firework SFX
+- Ben Burnes, « Micro Packs » : Organic Wooshes, Kitchen Knives, Melon (avec CaptSubtle)
+- Team Forbidden : sons CC0 de Warfork (lames, explosions, voix d'effort)
+- MissLav : grognements
+
+Copie utilisée : github.com/lavenderdotpet/CC0-Public-Domain-Sounds
+La liste exacte des prises utilisées est dans SOURCES-sfx-reels.txt ; la recette de chaque son
+est dans tools/mksfx.py. Aucune attribution n'est exigée, elle est donnée par courtoisie.
+
+Les fichiers riser-*, rev-*, drum-*, bass-*, shimmer-*, appear-*, click-* sont eux aussi
+des montages d'enregistrements réels CC0 de la même copie : tirs de canon et détonations
+(rubberduck, 25 CC0 bang SFX), chutes de pierres (75 CC0 breaking/falling SFX), whoosh joués
+à l'envers (Ben Burnes, Organic Wooshes), cloches et métal (rubberduck, Kenney Impact Sounds),
+clics (Kenney UI Audio).
+
+Glace : ic_sh1-3, ic_form1-3, ic_slide et ic_big sont des montages d'enregistrements réels de
+verre brisé, de chutes d'éclats et de tintements (rubberduck, 75 CC0 breaking/falling/hit SFX,
+100 CC0 SFX et 100 CC0 SFX #2), transposés plus grave pour sonner comme de la glace.
+Source : github.com/lavenderdotpet/CC0-Public-Domain-Sounds (domaine public, CC0).

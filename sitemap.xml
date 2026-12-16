@@ -22,6 +22,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://emrecan45.github.io/zanko-battlegrounds/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://optibardage.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

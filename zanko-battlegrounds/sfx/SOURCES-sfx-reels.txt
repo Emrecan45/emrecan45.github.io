@@ -1,0 +1,200 @@
+100-CC0-SFX/gong_01.ogg
+100-CC0-wood-metal-SFX/metal_hit_01.ogg
+100-CC0-wood-metal-SFX/wood_cracking_01.ogg
+100-CC0-wood-metal-SFX/wood_cracking_03.ogg
+100-cc0-sfx-2/sfx100v2_air_01.ogg
+100-cc0-sfx-2/sfx100v2_air_02.ogg
+100-cc0-sfx-2/sfx100v2_air_03.ogg
+100-cc0-sfx-2/sfx100v2_metal_hit_01.ogg
+100-cc0-sfx-2/sfx100v2_thunder_01.ogg
+25-CC0-bang-sfx/bang_01.ogg
+25-CC0-bang-sfx/bang_03.ogg
+25-CC0-bang-sfx/bang_05.ogg
+25-CC0-bang-sfx/bang_06.ogg
+25-CC0-bang-sfx/bang_07.ogg
+25-CC0-bang-sfx/bang_09.ogg
+25-CC0-bang-sfx/cannon_01.ogg
+25-CC0-bang-sfx/cannon_02.ogg
+25-CC0-bang-sfx/cannon_04.ogg
+40-cc0-water-splash-slime-sfx/bubble_01.ogg
+40-cc0-water-splash-slime-sfx/loop_water_02.ogg
+40-cc0-water-splash-slime-sfx/splash_01.ogg
+40-cc0-water-splash-slime-sfx/splash_03.ogg
+40-cc0-water-splash-slime-sfx/splash_04.ogg
+40-cc0-water-splash-slime-sfx/splash_05.ogg
+40-cc0-water-splash-slime-sfx/splash_06.ogg
+40-cc0-water-splash-slime-sfx/splash_07.ogg
+40-cc0-water-splash-slime-sfx/splash_09.ogg
+40-cc0-water-splash-slime-sfx/splash_11.ogg
+40-cc0-water-splash-slime-sfx/splash_12.ogg
+40-cc0-water-splash-slime-sfx/splash_14.ogg
+40-cc0-water-splash-slime-sfx/splash_15.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_01.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_03.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_04.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_05.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_06.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_glass_falling_01.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_01.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_02.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_03.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_01.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_02.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_03.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_04.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_05.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_06.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_07.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_08.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_09.ogg
+75-cc0-breaking-falling-hit-sfx/bfh1_rock_hit_01.ogg
+80-CC0-RPG-SFX/creature_roar_01.ogg
+80-CC0-RPG-SFX/creature_roar_03.ogg
+80-CC0-RPG-SFX/item_gem_01.ogg
+80-CC0-RPG-SFX/spell_fire_01.ogg
+80-CC0-RPG-SFX/spell_fire_02.ogg
+80-CC0-RPG-SFX/spell_fire_03.ogg
+80-CC0-RPG-SFX/spell_fire_04.ogg
+80-CC0-RPG-SFX/spell_fire_05.ogg
+80-CC0-RPG-SFX/spell_fire_06.ogg
+80-CC0-RPG-SFX/spell_fire_07.ogg
+80-CC0-RPG-SFX/stones_01.ogg
+Micro Pack - CaptSubtle - Melon/Hammer Strike.wav
+Micro Pack - CaptSubtle - Melon/Rip and Tear 1.wav
+Micro Pack - CaptSubtle - Melon/Slap the Melon 1.wav
+Micro Pack - CaptSubtle - Melon/Slap the Melon 3.wav
+Micro Pack - Kitchen Knives/Big Knife - Scrape 3.wav
+Micro Pack - Kitchen Knives/Big Knife - Scrape 4.wav
+Micro Pack - Kitchen Knives/Big Knife - Scrape 6.wav
+Micro Pack - Kitchen Knives/Big Knife - Scrape 7.wav
+Micro Pack - Kitchen Knives/Big Knife - Scrape 9.wav
+Micro Pack - Kitchen Knives/Big Knife - Tap 1.wav
+Micro Pack - Kitchen Knives/Big Knife - Tap 2.wav
+Micro Pack - Kitchen Knives/Big Knife - Tap 3.wav
+Micro Pack - Kitchen Knives/Serrated Knife - Scrape 3.wav
+Micro Pack - Kitchen Knives/Small Knife - Unsheath 1.wav
+Micro Pack - Organic Wooshes/Classic Swish 1.wav
+Micro Pack - Organic Wooshes/Classic Swish 2.wav
+Micro Pack - Organic Wooshes/Classic Swish 3.wav
+Micro Pack - Organic Wooshes/Combo 1.wav
+Micro Pack - Organic Wooshes/Gentle Swish.wav
+Micro Pack - Organic Wooshes/Slash.wav
+Micro Pack - Organic Wooshes/Swish 1.wav
+Micro Pack - Organic Wooshes/Swish 2.wav
+Micro Pack - Organic Wooshes/Swish 3.wav
+Micro Pack - Organic Wooshes/Swish 6.wav
+Micro Pack - Organic Wooshes/Thunk 1.wav
+Micro Pack - Organic Wooshes/Thunk 2.wav
+Micro Pack - Organic Wooshes/Twirl 1.wav
+Micro Pack - Organic Wooshes/Twirl 2.wav
+Micro Pack - Organic Wooshes/Twirl 3.wav
+Micro Pack - Organic Wooshes/Twirl 4.wav
+Micro Pack - Organic Wooshes/Twirl Smol 1.wav
+Micro Pack - Organic Wooshes/Twirl Smol 3.wav
+Micro Pack - Organic Wooshes/Twirl Smol 4.wav
+Micro Pack - Organic Wooshes/Whistle 1.wav
+Micro Pack - Organic Wooshes/Whistle 3.wav
+Micro Pack - Organic Wooshes/Whistle 4.wav
+Micro Pack - Organic Wooshes/Whistle 6.wav
+beast_or_animal/Growl 1.wav
+beast_or_animal/Growl 2.wav
+kenney_impactsounds/Audio/footstep_concrete_000.ogg
+kenney_impactsounds/Audio/footstep_concrete_001.ogg
+kenney_impactsounds/Audio/footstep_concrete_002.ogg
+kenney_impactsounds/Audio/footstep_concrete_003.ogg
+kenney_impactsounds/Audio/footstep_grass_000.ogg
+kenney_impactsounds/Audio/footstep_grass_001.ogg
+kenney_impactsounds/Audio/footstep_grass_002.ogg
+kenney_impactsounds/Audio/footstep_grass_003.ogg
+kenney_impactsounds/Audio/footstep_snow_000.ogg
+kenney_impactsounds/Audio/footstep_snow_001.ogg
+kenney_impactsounds/Audio/footstep_snow_002.ogg
+kenney_impactsounds/Audio/footstep_snow_003.ogg
+kenney_impactsounds/Audio/impactBell_heavy_000.ogg
+kenney_impactsounds/Audio/impactBell_heavy_001.ogg
+kenney_impactsounds/Audio/impactGlass_heavy_000.ogg
+kenney_impactsounds/Audio/impactGlass_heavy_002.ogg
+kenney_impactsounds/Audio/impactGlass_light_000.ogg
+kenney_impactsounds/Audio/impactGlass_light_002.ogg
+kenney_impactsounds/Audio/impactGlass_medium_001.ogg
+kenney_impactsounds/Audio/impactGlass_medium_003.ogg
+kenney_impactsounds/Audio/impactMetal_heavy_000.ogg
+kenney_impactsounds/Audio/impactMetal_heavy_002.ogg
+kenney_impactsounds/Audio/impactMining_000.ogg
+kenney_impactsounds/Audio/impactMining_001.ogg
+kenney_impactsounds/Audio/impactMining_002.ogg
+kenney_impactsounds/Audio/impactMining_004.ogg
+kenney_impactsounds/Audio/impactPunch_heavy_000.ogg
+kenney_impactsounds/Audio/impactPunch_heavy_001.ogg
+kenney_impactsounds/Audio/impactPunch_heavy_002.ogg
+kenney_impactsounds/Audio/impactPunch_heavy_003.ogg
+kenney_impactsounds/Audio/impactPunch_heavy_004.ogg
+kenney_impactsounds/Audio/impactPunch_medium_000.ogg
+kenney_impactsounds/Audio/impactPunch_medium_001.ogg
+kenney_impactsounds/Audio/impactPunch_medium_002.ogg
+kenney_impactsounds/Audio/impactPunch_medium_004.ogg
+kenney_impactsounds/Audio/impactSoft_heavy_000.ogg
+kenney_impactsounds/Audio/impactSoft_heavy_002.ogg
+kenney_impactsounds/Audio/impactSoft_heavy_003.ogg
+kenney_impactsounds/Audio/impactSoft_medium_000.ogg
+kenney_impactsounds/Audio/impactWood_medium_000.ogg
+kenney_rpgaudio/Audio/chop.ogg
+kenney_rpgaudio/Audio/cloth1.ogg
+kenney_rpgaudio/Audio/cloth2.ogg
+kenney_rpgaudio/Audio/cloth3.ogg
+kenney_rpgaudio/Audio/knifeSlice.ogg
+kenney_rpgaudio/Audio/knifeSlice2.ogg
+kenney_rpgaudio/Audio/metalLatch.ogg
+kenney_voiceoverfighter/Audio/fight.ogg
+kenney_voiceoverfighter/Audio/final_round.ogg
+kenney_voiceoverfighter/Audio/flawless_victory.ogg
+kenney_voiceoverfighter/Audio/round_1.ogg
+kenney_voiceoverfighter/Audio/round_2.ogg
+kenney_voiceoverfighter/Audio/time.ogg
+kenney_voiceoverfighter/Audio/you_lose.ogg
+kenney_voiceoverfighter/Audio/you_win.ogg
+sci-fi-sounds/Audio/explosionCrunch_000.ogg
+sci-fi-sounds/Audio/explosionCrunch_001.ogg
+sci-fi-sounds/Audio/explosionCrunch_002.ogg
+sci-fi-sounds/Audio/explosionCrunch_003.ogg
+sci-fi-sounds/Audio/explosionCrunch_004.ogg
+sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg
+sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg
+sci-fi-sounds/Audio/thrusterFire_001.ogg
+warfork-cc0/sounds/players/female/dash_1.ogg
+warfork-cc0/sounds/players/female/death.ogg
+warfork-cc0/sounds/players/female/falldeath.ogg
+warfork-cc0/sounds/players/female/jump_1.ogg
+warfork-cc0/sounds/players/female/pain100.ogg
+warfork-cc0/sounds/players/female/pain25.ogg
+warfork-cc0/sounds/players/female/pain50.ogg
+warfork-cc0/sounds/players/female/pain75.ogg
+warfork-cc0/sounds/players/female/wj_1.ogg
+warfork-cc0/sounds/players/male/dash_1.ogg
+warfork-cc0/sounds/players/male/death.ogg
+warfork-cc0/sounds/players/male/falldeath.ogg
+warfork-cc0/sounds/players/male/jump_1.ogg
+warfork-cc0/sounds/players/male/pain100.ogg
+warfork-cc0/sounds/players/male/pain25.ogg
+warfork-cc0/sounds/players/male/pain50.ogg
+warfork-cc0/sounds/players/male/pain75.ogg
+warfork-cc0/sounds/players/male/wj_1.ogg
+warfork-cc0/sounds/weapons/blade_hitflsh1.ogg
+warfork-cc0/sounds/weapons/blade_hitflsh2.ogg
+warfork-cc0/sounds/weapons/blade_hitflsh3.ogg
+warfork-cc0/sounds/weapons/blade_strike1.ogg
+warfork-cc0/sounds/weapons/blade_strike3.ogg
+warfork-cc0/sounds/weapons/electrobolt_hit.ogg
+warfork-cc0/sounds/weapons/electrobolt_strong.ogg
+warfork-cc0/sounds/weapons/gren_strong_explosion1.ogg
+warfork-cc0/sounds/weapons/gren_strong_explosion2.ogg
+warfork-cc0/sounds/weapons/instagun_strong.ogg
+warfork-cc0/sounds/weapons/laser_hit0.ogg
+warfork-cc0/sounds/weapons/laser_hit1.ogg
+warfork-cc0/sounds/weapons/laser_hit2.ogg
+warfork-cc0/sounds/weapons/laser_strong_hum.ogg
+warfork-cc0/sounds/weapons/rocket_fire_strong.ogg
+warfork-cc0/sounds/weapons/rocket_strong_explosion.ogg
+warfork-cc0/sounds/world/water_in.ogg
+warfork-cc0/sounds/world/water_out.ogg
