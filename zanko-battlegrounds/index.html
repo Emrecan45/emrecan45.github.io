@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zankō battlegrounds</title>
+<title>Zankō Battlegrounds</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307050c' stroke='%23ff2a3d' stroke-width='3'/%3E%3Cpolygon points='20,17 51,17 49,25 30,42 48,42 46,50 15,50 17,42 36,25 18,25' fill='%23ff2a3d'/%3E%3Cpolygon points='17,14 48,14 46,22 27,39 45,39 43,47 12,47 14,39 33,22 15,22' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Jeu de combat 3D style Roblox battlegrounds dans le navigateur, à la manière d'un anime de combat : neuf combattants en blocs (feu, foudre, glace, gravité, vent, roche, eau, lumière, ombre), combos au clic, trois pouvoirs et un ultime chacun, quatre arènes dont une prairie. Effets dessinés en aplats, impact frames, ralentis avec zoom, rendu façon vieille télé et bruitages enregistrés.">
 
 <style>
@@ -90,12 +91,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 #mapName i{display:block;font:900 12px/1.2 'Zen Kaku Gothic New',sans-serif;font-style:normal;letter-spacing:.35em;color:#5a4d6c;transform:skewX(12deg)}
 .ar{display:block;margin:auto;width:13px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ar.l{clip-path:polygon(100% 0,0 50%,100% 100%)}
 /* VS */
-#vs{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-12deg);font:normal clamp(56px,7vw,104px)/.8 'Dela Gothic One',sans-serif;color:#fff;text-shadow:5px 5px 0 #e0182d,10px 10px 0 #000;pointer-events:none!important}
+#vs{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-12deg);font:normal clamp(56px,7vw,104px)/.8 'Dela Gothic One',sans-serif;color:#fff;text-shadow:5px 5px 0 var(--ui),10px 10px 0 #000;pointer-events:none!important}
 /* jouer, en bas au centre */
 #acts{position:absolute;left:50%;bottom:clamp(18px,3.6vh,40px);transform:translateX(-50%);display:flex;align-items:stretch;gap:10px}
 #go{position:relative;border:0;background:var(--ui);color:#fff;font:normal clamp(26px,2.8vw,40px)/1 'Dela Gothic One',sans-serif;padding:16px 56px 18px 42px;min-width:clamp(200px,18vw,280px);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);transition:filter .15s}
 #go::after{content:'';position:absolute;right:26px;top:50%;width:13px;height:19px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
-#go:hover{filter:brightness(1.15)}
+#go,#hplay,#popbtns button.pri,#setfoot #setok{transition:transform .12s cubic-bezier(.2,1.6,.4,1),background-color .12s}
+#go:hover,#hplay:hover,#popbtns button.pri:hover,#setfoot #setok:hover{background:#ff5163;transform:scale(1.06)}
+#go:active,#hplay:active,#popbtns button.pri:active,#setfoot #setok:active{transform:scale(.97)}
 .small{min-width:74px;padding:0 22px;border:0;background:#000;color:#fff;font:900 15px/1.1 'Zen Kaku Gothic New',sans-serif;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);display:grid;place-items:center;transition:background .15s}
 .small:hover{background:#2a1d38}
 .small svg{width:28px;height:28px;fill:#fff;transition:transform .4s}
@@ -143,7 +146,7 @@ body.home #menu{display:none!important}
 #hplay{border:0;background:var(--ui);color:#fff;font:normal clamp(30px,3.2vw,46px)/1 'Dela Gothic One',sans-serif;padding:18px 70px 20px 46px;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);position:relative}
 #hplay::after{content:'';position:absolute;right:32px;top:50%;width:14px;height:20px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
 #hset{border:0;background:#000;color:#fff;font:900 18px 'Zen Kaku Gothic New',sans-serif;padding:13px 40px 14px 30px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
-#hplay:hover{filter:brightness(1.15)}#hset:hover{background:#2a1d38}
+#hset:hover{background:#2a1d38}
 #hplay:focus-visible,#hset:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
 .langs{display:flex;flex-wrap:wrap;gap:0}
 .langs.hl{transform:skewX(-14deg);margin-top:6px}
@@ -203,6 +206,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;border:0;border-radiu
 #hnav,#acts,#popbtns,#setfoot{filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000)}
 #hplay,#go,#popbtns button.pri,#setfoot #setok{-webkit-text-stroke:6px #000;paint-order:stroke fill}
 #setp h3,#maplbl{-webkit-text-stroke:4px #000;paint-order:stroke fill;box-shadow:0 0 0 3px #000}
+.nm,#vs{-webkit-text-stroke:clamp(6px,.75vw,11px) #000;paint-order:stroke fill}
 #lock{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) skewX(-12deg);padding:8px 18px;background:#000;font-weight:900;font-size:14px;pointer-events:none}
 @media (max-width:1100px){.side{top:clamp(96px,14vh,120px);width:calc(50vw - 40px)}#vs{display:none}#split{display:none}.kj{display:none}}
 @media (max-width:760px){.moves{display:none}.grid{grid-template-columns:repeat(3,48px)}#mapName{min-width:160px}.nm{font-size:36px}}
@@ -298,6 +302,6 @@ addEventListener('unhandledrejection',function(e){show(msg(e.reason&&e.reason.me
 setTimeout(function(){show('Le chargement est anormalement long…<br>Recharge la page. Si ça bloque encore, envoie-moi une capture.')},20000);
 })();
 </script>
-<script type="module" src="game.js?v=p14"></script>
+<script type="module" src="game.js?v=p16"></script>
 </body>
 </html>
